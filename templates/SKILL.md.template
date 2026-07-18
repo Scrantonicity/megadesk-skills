@@ -1,0 +1,37 @@
+---
+name: skill-name-in-lowercase-dashes
+description: One line covering WHAT this does and WHEN Claude should use it. This line is the trigger - be specific about the situations that should invoke it.
+---
+
+# Skill Name
+
+## What it does
+
+A sentence or two, in plain language, on the job this skill handles.
+
+## When to use it
+
+- Bullet the concrete situations that should trigger this skill.
+- Be specific - vague triggers fire at the wrong time.
+
+## Instructions
+
+Step-by-step guidance for Claude. Reference any bundled files with relative
+paths, e.g. `scripts/helper.py` or `references/notes.md`.
+
+1. First do this.
+2. Then do that.
+3. Verify the result before finishing.
+
+## Notes
+
+Gotchas, edge cases, or hard-won lessons worth remembering.
+
+<!--
+Folder layout when this grows past a single file:
+
+  my-skill/
+  ├── SKILL.md          # this file
+  ├── scripts/          # optional helper scripts
+  └── references/       # optional docs loaded on demand
+-->
