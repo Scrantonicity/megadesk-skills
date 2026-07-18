@@ -2,7 +2,11 @@
 
 Claude Code **Agent Skills** - folders that teach [Claude Code](https://claude.com/claude-code) a new trick.
 
-> Empty for now. The first skill pulls up to this drawer soon.
+## Skills in this drawer
+
+| Skill | What it does |
+| :-- | :-- |
+| [`computron-maker`](computron-maker/) | Interactively build, edit, and debug macOS/iOS Apple Shortcuts from a plain-language description — asks clarifying questions, then assembles → validates → signs → verifies a real `.shortcut`. |
 
 ## What a skill looks like
 
