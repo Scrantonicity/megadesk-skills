@@ -61,9 +61,16 @@ Follow the shortcuts-playground pipeline, condensed:
 5. **Add repair-oriented Comments** before each major block, in Shortcuts UI wording (no `WF*` jargon, no UUIDs), describing what must be wired — the validator requires a minimum comment density and a comment before each control-flow start.
 6. **Write** the plist to `Name.xml`.
 
-## Step 3 — Validate (Craig Loop)
+## Step 3 — Validate (Craig Loop) + preflight
 
-Run the validator, read **all** the errors, make targeted fixes, re-validate. Max ~5 iterations; if the same error persists across two passes, the approach is wrong — stop and rethink, don't chat the validator. Command in [references/pipeline.md](references/pipeline.md).
+Two checks, both required. They catch different things:
+
+1. **`validate_shortcut.py`** (from shortcuts-playground) — per-action schema: identifiers, parameter shapes, comment density, control-flow modes.
+2. **`scripts/preflight_check.py`** (this skill) — *cross-action wiring*, which the validator does not see: variables referenced but never created (including `CustomOutputName` mistaken for a variable), 1-based key-path violations, unclosed control-flow groups, menu items without matching cases, orphaned outputs.
+
+Run the validator, read **all** the errors, make targeted fixes, re-validate. Max ~5 iterations; if the same error persists across two passes, the approach is wrong — stop and rethink, don't chat the validator. Then run the preflight and clear every ERROR before signing. Commands in [references/pipeline.md](references/pipeline.md).
+
+**A shortcut that passes the validator can still be broken.** Both bugs in a recently shipped shortcut — a variable that never resolved and a 0-indexed key path — passed validation cleanly and failed on device. The preflight catches both statically. Never treat "validation passed" as "it works."
 
 ## Step 4 — Sign & verify
 
