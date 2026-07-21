@@ -27,6 +27,15 @@ python3 "$PG/scripts/validate_shortcut.py" "Name.xml" --target-macos 27 --target
 
 Loop: validate → read **all** errors → make targeted fixes → re-validate. Stop after ~5 iterations or when the same error repeats twice (the approach is wrong; rethink). Each error names the action index + identifier so you know exactly where to edit.
 
+## 2b. Preflight — cross-action wiring (required, before signing)
+
+```bash
+python3 ~/.claude/skills/computron-maker/scripts/preflight_check.py "Name.xml"
+```
+Exit 0 = clean, 1 = errors. Checks what the validator can't see: dangling `Type=Variable` references (the `CustomOutputName`-is-not-a-variable trap), 1-based key-path violations (`.0.`), unbalanced control-flow groups, menu items vs case titles, unreferenced outputs.
+
+Clear every **ERROR** before signing. **WARN** lines are usually worth a look but don't block.
+
 ## 3. Verify an unfamiliar action's schema (optional)
 
 ```bash
